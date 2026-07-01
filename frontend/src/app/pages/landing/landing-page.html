@@ -1,0 +1,236 @@
+<div class="landing">
+  <!-- ── Nav ──────────────────────────────────────────────────────────── -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12h4l2-6 4 12 2.5-7 1.5 3H22" />
+        </svg>
+        <span class="brand-name">CmaTournée</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#interface">L'interface</a>
+        <a href="#capacites">Capacités</a>
+        <a href="#tarif">Tarif</a>
+      </nav>
+      @if (auth.authenticated()) {
+        <a class="nav-cta" routerLink="/app">Ouvrir l'application</a>
+      } @else {
+        <button type="button" class="nav-cta as-button" (click)="login()">
+          Se connecter avec Google
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <p class="eyebrow">
+      <svg class="eyebrow-pulse" viewBox="0 0 40 16" aria-hidden="true">
+        <path d="M0 8h12l2-5 3 10 2-7 2 4h17" />
+      </svg>
+      Agenda vocal · Infirmiers libéraux
+    </p>
+
+    <h1>Gérez votre tournée <span class="accent">à la voix.</span></h1>
+
+    <p class="lede">
+      Parlez à votre agenda comme à un collègue. Le rendez-vous patient est compris,
+      confirmé, puis inscrit dans Google Calendar — sans jamais toucher l'écran.
+    </p>
+
+    <div class="hero-actions">
+      @if (auth.authenticated()) {
+        <a class="cta" routerLink="/app">Ouvrir l'application</a>
+      } @else {
+        <button type="button" class="cta" (click)="login()">Se connecter avec Google</button>
+      }
+      <a class="cta-link" href="#interface">Découvrir l'interface ↓</a>
+    </div>
+
+    <p class="hero-fine">14 jours d'essai — sans carte bancaire</p>
+  </section>
+
+  <!-- ── The interface, as the hero object ────────────────────────────── -->
+  <section class="stage" id="interface" aria-label="L'interface CmaTournée">
+    <div class="stage-glow" aria-hidden="true"></div>
+
+    <figure class="window" aria-hidden="true">
+      <div class="window-bar">
+        <span class="traffic"><i></i><i></i><i></i></span>
+        <span class="window-title">CmaTournée — En tournée</span>
+        <span class="window-cal">Agenda : Cabinet</span>
+      </div>
+
+      <div class="window-body">
+        <section class="ui-chat">
+          <div class="bubble assistant">
+            Bonjour Aline. Dictez un rendez-vous, je m'occupe de l'agenda.
+          </div>
+          <div class="bubble user">
+            Planifie la prise de sang de Madame Colette tous les mardis à 15h
+          </div>
+          <div class="bubble assistant">
+            C'est noté : prise de sang de Mme Colette, chaque mardi à 15:00.
+            Je l'ajoute à votre Google Calendar.
+          </div>
+          <div class="ui-synced">
+            <span class="ui-check">✓</span> Ajouté à Google Calendar
+          </div>
+
+          <div class="ui-composer">
+            <span class="rec" aria-hidden="true"></span>
+            <div class="wave">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button type="button" class="ui-mic" tabindex="-1">◼ Terminer</button>
+          </div>
+        </section>
+
+        <aside class="ui-appts">
+          <h3>Prochains rendez-vous</h3>
+          <ul>
+            <li class="ui-appt">
+              <span class="ui-appt-title">
+                Prise de sang — Mme Colette
+                <span class="ui-recurring">chaque semaine</span>
+              </span>
+              <span class="ui-appt-time">Mardi · 15:00 – 15:20</span>
+            </li>
+            <li class="ui-appt">
+              <span class="ui-appt-title">Pansement — M. Royer</span>
+              <span class="ui-appt-time">Mercredi · 09:30 – 09:50</span>
+            </li>
+            <li class="ui-appt">
+              <span class="ui-appt-title">Injection — Mme Faure</span>
+              <span class="ui-appt-time">Jeudi · 08:00 – 08:15</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <span class="callout callout-1">Vous dictez, mains libres</span>
+      <span class="callout callout-2">L'IA confirme avant d'écrire</span>
+      <span class="callout callout-3">Récurrence comprise</span>
+    </figure>
+  </section>
+
+  <!-- ── Spec strip ───────────────────────────────────────────────────── -->
+  <section class="specs" aria-label="Caractéristiques">
+    <div class="spec"><span class="spec-k">Saisie</span><span class="spec-v">100 % vocale</span></div>
+    <div class="spec"><span class="spec-k">Confirmation</span><span class="spec-v">Temps réel</span></div>
+    <div class="spec"><span class="spec-k">Récurrence</span><span class="spec-v">Native</span></div>
+    <div class="spec"><span class="spec-k">Données patient</span><span class="spec-v">Jamais stockées</span></div>
+  </section>
+
+  <!-- ── Statement ────────────────────────────────────────────────────── -->
+  <section class="statement">
+    <h2>
+      Une interface conçue pour être <span class="accent">parlée</span>,
+      pas pour être pianotée entre deux patients.
+    </h2>
+  </section>
+
+  <!-- ── Bento capabilities ───────────────────────────────────────────── -->
+  <section class="bento" id="capacites">
+    <article class="tile tile-voice">
+      <div class="tile-visual">
+        <div class="wave wave-lg" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+      </div>
+      <h3>Voix mains-libres</h3>
+      <p>Dictez vos rendez-vous entre deux soins, sans poser votre matériel.</p>
+    </article>
+
+    <article class="tile tile-sync">
+      <div class="tile-badge" aria-hidden="true">📅</div>
+      <h3>Synchronisé avec Google&nbsp;Calendar</h3>
+      <p>Chaque rendez-vous arrive aussitôt dans votre agenda, sur tous vos appareils.</p>
+    </article>
+
+    <article class="tile tile-privacy">
+      <div class="tile-badge" aria-hidden="true">🔒</div>
+      <h3>Rien n'est stocké chez nous</h3>
+      <p>Vos données restent dans votre agenda. Nous ne conservons aucun rendez-vous patient.</p>
+    </article>
+
+    <article class="tile tile-language">
+      <div class="tile-quote">« Décale le pansement de M. Royer à jeudi 9h »</div>
+      <h3>Comprend votre langage de terrain</h3>
+      <p>Patients, horaires, récurrences, déplacements — exprimés naturellement, compris du premier coup.</p>
+    </article>
+  </section>
+
+  <!-- ── How it works ─────────────────────────────────────────────────── -->
+  <section class="steps">
+    <div class="steps-head">
+      <p class="kicker">Trois temps</p>
+      <h2>Aussi simple que de parler.</h2>
+    </div>
+    <ol class="steps-grid">
+      <li class="step">
+        <span class="step-n">01</span>
+        <h3>Vous parlez</h3>
+        <p>Dictez le rendez-vous à voix haute, dans vos mots, sans vous arrêter.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <h3>L'IA confirme</h3>
+        <p>Patient, heure et récurrence sont relus avant la moindre écriture.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <h3>C'est dans l'agenda</h3>
+        <p>Le rendez-vous apparaît dans votre Google Calendar, partout, à l'instant.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ── Pricing ──────────────────────────────────────────────────────── -->
+  <section class="pricing" id="tarif">
+    <div class="pricing-card">
+      <p class="pricing-trial">14 jours d'essai</p>
+      <div class="pricing-price">
+        <span class="pricing-amount">9 €</span>
+        <span class="pricing-period">/ mois</span>
+      </div>
+      <p class="pricing-sub">Un seul abonnement, tout compris.</p>
+      <ul>
+        <li>Rendez-vous illimités à la voix</li>
+        <li>Rendez-vous récurrents (tournées hebdomadaires)</li>
+        <li>Synchronisation Google Calendar incluse</li>
+        <li>Sans engagement, annulable à tout moment</li>
+      </ul>
+      @if (auth.authenticated()) {
+        <a class="cta cta-block" routerLink="/app">Ouvrir l'application</a>
+      } @else {
+        <button type="button" class="cta cta-block" (click)="login()">
+          Se connecter avec Google
+        </button>
+      }
+      <p class="pricing-fine">Aucune carte requise pour l'essai.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────── -->
+  <footer class="landing-footer">
+    <div class="footer-top">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12h4l2-6 4 12 2.5-7 1.5 3H22" />
+        </svg>
+        <span class="brand-name">CmaTournée</span>
+      </a>
+      <nav class="footer-links">
+        <a routerLink="/confidentialite">Confidentialité</a>
+        <a routerLink="/conditions">Conditions d'utilisation</a>
+        <a href="mailto:contact@cmatourne.fr">Contact</a>
+      </nav>
+    </div>
+    <p class="footer-copy">© 2026 CmaTournée · C'est ma tournée !</p>
+  </footer>
+</div>

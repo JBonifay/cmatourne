@@ -1,0 +1,173 @@
+/* ═══ CmaTournée — pages légales (confidentialité, conditions) ══════════════ */
+.legal {
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --ink: #111316;
+  --ink-2: #5f636b;
+  --ink-3: #8a8f98;
+  --hair: rgba(17, 19, 22, 0.09);
+  --hair-2: rgba(17, 19, 22, 0.06);
+  --accent: #0a7c6a;
+  --accent-ink: #0a5a4d;
+
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: 'Albert Sans', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.legal *,
+.legal *::before,
+.legal *::after {
+  box-sizing: border-box;
+}
+
+/* ── Nav (frosted) ───────────────────────────────────────────────────────── */
+.legal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hair-2);
+}
+
+.legal-nav-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.9rem 2rem;
+}
+
+.legal-nav a.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.legal-nav .brand-mark {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.legal-nav .brand-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── Document ────────────────────────────────────────────────────────────── */
+.legal-doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+.legal-doc h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.legal-updated {
+  margin: 0 0 2.8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.legal-doc h2 {
+  margin: 2.6rem 0 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.legal-doc h3 {
+  margin: 1.8rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.legal-doc p,
+.legal-doc li {
+  color: var(--ink-2);
+}
+
+.legal-doc p {
+  margin: 0.7rem 0;
+}
+
+.legal-doc ul {
+  margin: 0.7rem 0;
+  padding-left: 1.3rem;
+}
+
+.legal-doc li {
+  margin: 0.35rem 0;
+}
+
+.legal-doc a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal-todo {
+  display: inline-block;
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  background: rgba(224, 72, 61, 0.1);
+  color: #b3392f;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85em;
+}
+
+.legal-callout {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(10, 124, 106, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+.legal-callout p {
+  margin: 0;
+}
+
+.legal-back {
+  display: inline-block;
+  margin-top: 3rem;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.legal-back:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .legal { font-size: 16px; }
+  .legal-nav-inner,
+  .legal-doc { padding-left: 1.2rem; padding-right: 1.2rem; }
+}

@@ -1,0 +1,152 @@
+<div class="legal">
+  <nav class="legal-nav">
+    <div class="legal-nav-inner">
+      <a class="brand" routerLink="/">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12h4l2-6 4 12 2.5-7 1.5 3H22" />
+        </svg>
+        <span class="brand-name">CmaTournée</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="legal-doc">
+    <h1>Politique de confidentialité</h1>
+    <p class="legal-updated">Dernière mise à jour : 13 juin 2026</p>
+
+    <p>
+      CmaTournée (« le Service ») permet aux professionnels de santé de gérer leurs
+      rendez-vous à la voix dans leur agenda Google Calendar. La présente politique
+      explique quelles données sont traitées, dans quel but, et quels sont vos droits.
+      Nous appliquons un principe simple : <strong>nous ne stockons aucune de vos
+      données sur nos serveurs</strong>.
+    </p>
+
+    <h2>1. Responsable du traitement</h2>
+    <p>
+      Le responsable du traitement est <strong>Joffrey Bonifay</strong>, entrepreneur
+      individuel (auto-entrepreneur), Avenue Maréchal Juin, 83270 Saint-Cyr-sur-Mer,
+      France.
+    </p>
+    <p>
+      Contact : <a href="mailto:contact@cmatourne.fr">contact@cmatourne.fr</a>
+    </p>
+
+    <h2>2. Données traitées et finalités</h2>
+    <ul>
+      <li>
+        <strong>Identité Google</strong> (nom, adresse e-mail, photo et identifiant de
+        compte), obtenue via les permissions <code>openid</code>, <code>email</code> et
+        <code>profile</code> — pour vous authentifier et personnaliser votre session.
+      </li>
+      <li>
+        <strong>Données Google Calendar</strong> : la liste de vos calendriers (lecture
+        seule) et vos événements (lecture et écriture), via les permissions
+        <code>calendar.calendarlist.readonly</code> et <code>calendar.events</code> —
+        pour créer, déplacer, consulter vos rendez-vous et détecter les conflits.
+      </li>
+      <li>
+        <strong>Commandes vocales</strong> : votre voix est captée et transcrite en
+        texte <strong>directement dans votre navigateur</strong> (Web Speech API) ; seul
+        le texte est transmis à nos serveurs pour être interprété.
+      </li>
+      <li>
+        <strong>Données de paiement</strong> : entièrement gérées par Stripe. Nous ne
+        collectons, ne voyons ni ne stockons vos numéros de carte.
+      </li>
+    </ul>
+
+    <h2>3. Aucune conservation chez nous</h2>
+    <p>
+      CmaTournée ne dispose d'<strong>aucune base de données</strong>. Vos rendez-vous
+      vivent exclusivement dans votre Google Calendar. Les jetons d'accès Google sont
+      conservés uniquement dans votre session de navigation et sont supprimés à la
+      déconnexion ou à l'expiration de la session. Le texte de vos commandes est traité
+      à la volée puis n'est pas conservé.
+    </p>
+
+    <h2>4. Destinataires et sous-traitants</h2>
+    <p>Pour fonctionner, le Service fait appel à des prestataires limités :</p>
+    <ul>
+      <li><strong>Google</strong> — authentification et accès à Google Calendar.</li>
+      <li>
+        <strong>OpenAI</strong> — interprétation du texte de vos commandes vocales
+        (compréhension du langage naturel). Le texte transmis peut contenir des
+        informations que vous dictez (nom de patient, acte, horaire).
+      </li>
+      <li><strong>Stripe</strong> — traitement des paiements de l'abonnement.</li>
+      <li>
+        <strong>Hébergeur</strong> : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.
+      </li>
+    </ul>
+    <p>
+      Certains de ces prestataires (ex. OpenAI) sont situés hors de l'Union européenne.
+      Les transferts éventuels sont encadrés par les clauses contractuelles types de la
+      Commission européenne.
+    </p>
+
+    <h2>5. Conformité aux règles des API Google</h2>
+    <div class="legal-callout">
+      <p>
+        L'utilisation et le transfert par CmaTournée des informations reçues des API
+        Google respectent la
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">
+          Google API Services User Data Policy</a>, y compris ses exigences d'utilisation
+        limitée (<em>Limited Use</em>). Les données Google Calendar ne sont utilisées que
+        pour vous fournir les fonctionnalités du Service ; elles ne sont ni vendues, ni
+        utilisées à des fins publicitaires, ni exploitées pour entraîner des modèles d'IA.
+      </p>
+    </div>
+
+    <h2>6. Base légale</h2>
+    <ul>
+      <li>L'<strong>exécution du contrat</strong> (fourniture du Service que vous demandez).</li>
+      <li>Votre <strong>consentement</strong>, donné lors de l'autorisation Google, pour l'accès à votre calendrier.</li>
+    </ul>
+
+    <h2>7. Cookies</h2>
+    <p>
+      Nous utilisons uniquement des cookies techniques nécessaires au fonctionnement :
+      un cookie de session et un cookie de protection CSRF (<code>XSRF-TOKEN</code>).
+      Aucun cookie publicitaire ni traceur tiers.
+    </p>
+
+    <h2>8. Vos droits</h2>
+    <p>
+      Conformément au RGPD, vous disposez d'un droit d'accès, de rectification,
+      d'effacement, d'opposition, de limitation et de portabilité. Comme nous ne
+      conservons pas vos données, ces droits s'exercent principalement directement dans
+      votre compte Google.
+    </p>
+    <ul>
+      <li>
+        Vous pouvez <strong>révoquer à tout moment l'accès</strong> de CmaTournée à votre
+        compte Google depuis
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">
+          myaccount.google.com/permissions</a>.
+      </li>
+      <li>
+        Pour toute question : <a href="mailto:contact@cmatourne.fr">contact@cmatourne.fr</a>.
+      </li>
+      <li>
+        Vous pouvez introduire une réclamation auprès de la
+        <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.
+      </li>
+    </ul>
+
+    <h2>9. Sécurité</h2>
+    <p>
+      Les échanges sont chiffrés (HTTPS). L'accès à votre calendrier repose sur le
+      protocole OAuth 2.0 de Google ; vos identifiants Google ne transitent jamais par
+      CmaTournée.
+    </p>
+
+    <h2>10. Modifications</h2>
+    <p>
+      Cette politique peut être mise à jour. La date de dernière mise à jour figure en
+      haut de page. En cas de changement significatif, nous vous en informerons.
+    </p>
+
+    <a class="legal-back" routerLink="/">← Retour à l'accueil</a>
+  </main>
+</div>

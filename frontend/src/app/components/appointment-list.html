@@ -1,0 +1,19 @@
+<aside class="appointment-list">
+  <h2>Prochains rendez-vous</h2>
+  @if (appointments().length === 0) {
+    <p class="appointment-empty">Aucun rendez-vous à venir.</p>
+  }
+  <ul>
+    @for (appointment of appointments(); track appointment.id) {
+      <li>
+        <span class="appointment-title">
+          {{ appointment.title }}
+          @if (appointment.recurring) {
+            <span class="appointment-recurring">chaque semaine</span>
+          }
+        </span>
+        <span class="appointment-time">{{ formatTimeRange(appointment) }}</span>
+      </li>
+    }
+  </ul>
+</aside>

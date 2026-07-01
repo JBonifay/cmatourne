@@ -1,0 +1,72 @@
+:host {
+  display: contents;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.message-list-empty {
+  margin: auto;
+  max-width: 34ch;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.message-list-empty::before {
+  content: '🎙';
+  display: block;
+  margin: 0 auto 0.9rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--bubble);
+  font-size: 1.6rem;
+  line-height: 56px;
+}
+
+.message {
+  max-width: 78%;
+  padding: 0.7rem 1rem;
+  border-radius: 18px;
+  font-size: 0.97rem;
+  line-height: 1.45;
+  animation: bubbleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: var(--bubble);
+  color: var(--ink, #111316);
+  border-bottom-left-radius: 5px;
+}
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+}

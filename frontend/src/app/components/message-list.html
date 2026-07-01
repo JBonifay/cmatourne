@@ -1,0 +1,14 @@
+<div class="message-list">
+  @if (messages().length === 0) {
+    <p class="message-list-empty">
+      Appuyez sur le micro et dites par exemple :<br />
+      « Planifie un rendez-vous mardi à 15h pour la prise de sang de Madame Colette. »
+    </p>
+  }
+  @for (message of messages(); track $index) {
+    <div [class]="message.speaker === 'USER' ? 'message user' : 'message assistant'">
+      {{ message.text }}
+    </div>
+  }
+  <div #bottom></div>
+</div>

@@ -1,0 +1,106 @@
+# Stack CmaTournée sur le serveur partagé avec Collectiv-Gestion360.
+# Suppose le Traefik du projet CG360 déjà en place (réseau docker externe « app »,
+# certresolver « letsencrypt » via DNS-challenge Cloudflare).
+#
+# Déploiement par release : un tag git `vX.Y.Z` déclenche la CI qui builde et
+# publie les images `:latest` sur GHCR (les merges sur main ne publient rien).
+# Sur le serveur, on lance UNE fois `cd ~/cmatourne && docker compose up -d`
+# (avec un .env contenant les secrets, voir README), puis Watchtower (ci-dessous)
+# tire et redémarre automatiquement les images `:latest` à chaque nouvelle release.
+#
+# Les ${VAR} sont interpolées depuis ~/cmatourne/.env, présent sur le serveur et
+# géré à la main (jamais versionné). `${VAR:?}` = échec immédiat du `up` si manquant.
+# Note : Watchtower recrée les conteneurs avec leur config existante sans relire ce
+# fichier ; le .env n'est nécessaire qu'au premier `up`.
+
+services:
+
+  frontend:
+    image: ghcr.io/jbonifay/cmatourne-frontend:latest
+    pull_policy: always
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "traefik.enable=true"
+      - "traefik.docker.network=app"
+      - "traefik.http.routers.cmatourne.rule=Host(`cmatourne.fr`) || Host(`www.cmatourne.fr`)"
+      - "traefik.http.routers.cmatourne.entrypoints=websecure"
+      - "traefik.http.routers.cmatourne.tls=true"
+      - "traefik.http.routers.cmatourne.tls.certresolver=letsencrypt"
+      - "traefik.http.services.cmatourne.loadbalancer.server.port=80"
+      # Redirection www → apex
+      - "traefik.http.middlewares.cmatourne-www-redirect.redirectregex.regex=^https?://www\\.cmatourne\\.fr/(.*)"
+      - "traefik.http.middlewares.cmatourne-www-redirect.redirectregex.replacement=https://cmatourne.fr/$${1}"
+      - "traefik.http.middlewares.cmatourne-www-redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.cmatourne.middlewares=cmatourne-www-redirect"
+    networks:
+      - app
+      - internal
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    image: ghcr.io/jbonifay/cmatourne-backend:latest
+    pull_policy: always
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    environment:
+      # LLM
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?}
+      # Google OAuth + Calendar
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?}
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?}
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_SCOPE: openid,email,profile,https://www.googleapis.com/auth/calendar.events,https://www.googleapis.com/auth/calendar.calendarlist.readonly
+      # access_type=offline : refresh token pour que l'accès calendrier survive à l'expiration (1h).
+      # pas de prompt=consent : Google n'affiche le consentement qu'à la 1re autorisation,
+      # puis redirige en silence aux connexions suivantes (comportement standard).
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_GOOGLE_AUTHORIZATION_URI: https://accounts.google.com/o/oauth2/v2/auth?access_type=offline
+      CALENDARVOICE_AGENDA: google
+      # Stripe
+      CALENDARVOICE_BILLING: stripe
+      STRIPE_API_KEY: ${STRIPE_API_KEY:?}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID:?}
+    # /api/me répond 200 sans authentification : parfait pour le healthcheck.
+    # Le déploiement (`up --wait`) bloque jusqu'à `healthy`.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/api/me || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    networks:
+      # internal (pas d'ingress) + egress (sortie NAT vers OpenAI/Google/Stripe).
+      # Aucun port publié : le backend n'est joignable que via le nginx frontend.
+      - internal
+      - egress
+
+  # Déploiement continu : poll GHCR toutes les 5 min, tire les nouvelles images
+  # `:latest` et recrée les conteneurs concernés. `--label-enable` restreint la
+  # surveillance aux conteneurs portant watchtower.enable=true → cohabitation sûre
+  # avec les conteneurs de Collectiv-Gestion360 sur le serveur partagé.
+  # nickfedor/watchtower : fork maintenu (containrrr/watchtower archivé en déc. 2025,
+  # dernière release v1.7.1). Drop-in : mêmes labels et flags que l'original.
+  watchtower:
+    image: nickfedor/watchtower:latest
+    restart: unless-stopped
+    # --cleanup : supprime l'ancienne image après mise à jour.
+    # --revive-stopped : redémarre aussi les conteneurs arrêtés dont l'image a changé.
+    command: --label-enable --cleanup --revive-stopped --interval 300
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Réutilise le login GHCR persistant de joffrey pour tirer les images privées.
+      - /home/joffrey/.docker/config.json:/config.json:ro
+    networks:
+      # Sortie internet pour interroger l'API du registre (comparaison des digests).
+      - egress
+
+networks:
+  app:
+    name: "app"
+    external: true
+  internal:
+    internal: true
+  egress:

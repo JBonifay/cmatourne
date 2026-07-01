@@ -1,0 +1,63 @@
+<div class="app">
+  <header>
+    <div class="branding">
+      <a class="app-name" routerLink="/">CmaTournée</a>
+      <p>Parlez pour gérer votre agenda</p>
+    </div>
+    @if (auth.authenticated() && calendarService.calendars().length > 1) {
+      <label class="calendar-picker">
+        <span class="calendar-picker-label">Agenda :</span>
+        <select (change)="changeCalendar($event)">
+          @for (calendar of calendarService.calendars(); track calendar.id) {
+            <option
+              [value]="calendar.id"
+              [selected]="calendar.id === calendarService.selectedId()"
+            >
+              {{ calendar.primary ? calendar.name + ' (principal)' : calendar.name }}
+            </option>
+          }
+        </select>
+      </label>
+    }
+    @if (auth.authenticated()) {
+      <div class="user">
+        <span class="user-email">{{ auth.email() }}</span>
+        <button type="button" class="logout-button" (click)="logout()">Se déconnecter</button>
+      </div>
+    }
+  </header>
+  @if (paywalled()) {
+    <main class="paywall-layout">
+      <section class="paywall">
+        <h2>Abonnement requis</h2>
+        <p>Votre essai est terminé ou vous n'êtes pas encore abonné.</p>
+        <button type="button" class="subscribe-button" (click)="subscribe()">
+          S'abonner — 9 €/mois
+        </button>
+      </section>
+    </main>
+  } @else {
+    <main>
+      <section class="chat">
+        <app-message-list [messages]="messages()" />
+        <app-transcript-preview
+          [listening]="voiceRecorder.listening()"
+          [transcribing]="transcribing()"
+        />
+        @if (displayedError(); as message) {
+          <p class="error">{{ message }}</p>
+        }
+        <app-mic-button
+          [supported]="voiceRecorder.supported"
+          [listening]="voiceRecorder.listening()"
+          [disabled]="sending() || transcribing()"
+          (start)="startListening()"
+          (stop)="stopListening()"
+          (cancel)="cancelListening()"
+        />
+      </section>
+      <app-appointment-list [appointments]="appointments()" />
+    </main>
+  }
+  <span class="app-version">{{ version }}</span>
+</div>

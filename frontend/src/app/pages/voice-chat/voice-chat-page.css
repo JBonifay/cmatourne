@@ -1,0 +1,232 @@
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.app-version {
+  position: fixed;
+  bottom: 0.5rem;
+  left: 0.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 0 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(251, 251, 253, 0.78);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+}
+
+.branding {
+  margin-right: auto;
+}
+
+.app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-name::before {
+  content: '';
+  width: 23px;
+  height: 23px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7c6a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h4l2-6 4 12 2.5-7 1.5 3H22'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.branding p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.calendar-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar-picker-label {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.calendar-picker select {
+  max-width: 220px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.86rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.calendar-picker select:hover,
+.calendar-picker select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint, rgba(10, 124, 106, 0.12));
+  outline: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-email {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.logout-button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  background: var(--panel);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.logout-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0.25rem;
+}
+
+.paywall-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paywall {
+  max-width: 440px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.8rem 2.4rem;
+  box-shadow:
+    0 2px 4px rgba(17, 19, 22, 0.04),
+    0 30px 70px -50px rgba(17, 19, 22, 0.45);
+}
+
+.paywall h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.paywall p {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+
+.subscribe-button {
+  padding: 0.9rem 1.6rem;
+  font: inherit;
+  font-size: 1.04rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 980px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(10, 90, 77, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.subscribe-button:hover {
+  background: var(--accent-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(10, 90, 77, 0.5);
+}
+
+/* ── Chat panel ──────────────────────────────────────────────────────────── */
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow:
+    0 2px 4px rgba(17, 19, 22, 0.04),
+    0 30px 70px -52px rgba(17, 19, 22, 0.4);
+}
+
+.error {
+  margin: 0.6rem 0 0;
+  align-self: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(224, 72, 61, 0.1);
+  color: #b5392f;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+}

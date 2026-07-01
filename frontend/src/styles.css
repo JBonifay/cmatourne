@@ -1,0 +1,17 @@
+:root {
+  --accent: #0a7c6a;
+  --accent-ink: #0a5a4d;
+  --panel: #ffffff;
+  --bubble: #f4f5f7;
+  --border: #e8e9ec;
+  --muted: #5f636b;
+  font-family: 'Albert Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #111316;
+  background: #fbfbfd;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}

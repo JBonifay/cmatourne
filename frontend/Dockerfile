@@ -8,7 +8,7 @@ ARG APP_VERSION=dev
 RUN echo "export const APP_VERSION = '${APP_VERSION}';" > src/version.ts
 RUN npm run build
 
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
 EXPOSE 80
